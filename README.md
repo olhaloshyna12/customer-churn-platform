@@ -44,29 +44,22 @@ customer-churn-platform/
 ## Screenshots
 
 ### Dashboard Overview
-
 ![Dashboard Overview](screenshots/dashboard_overview.png)
 
 ### Churn Distribution
-
 ![Churn Distribution](screenshots/churn_distribution.png)
 
 ### Contract Types
-
 ![Contract Types](screenshots/contract_types.png)
 
 ### Feature Importance
-
 ![Feature Importance](screenshots/feature_importance.png)
 
 ### High-Risk Customer Prediction
-
-![High-Risk Customer Prediction](./screenshots/high_risk_prediction.png)
+![High-Risk Customer Prediction](screenshots/high_risk_prediction.png)
 
 ### Low-Risk Customer Prediction
-
 ![Low-Risk Customer Prediction](screenshots/low_risk_prediction.png)
-
 
 ## Results
 
