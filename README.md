@@ -61,7 +61,7 @@ customer-churn-platform/
 
 ### High-Risk Customer Prediction
 
-![High-Risk Customer Prediction](screenshots/high_risk_prediction.png)
+![High-Risk Customer Prediction](./screenshots/high_risk_prediction_fixed.png)
 
 ### Low-Risk Customer Prediction
 
