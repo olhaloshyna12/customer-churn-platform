@@ -44,9 +44,14 @@ customer-churn-platform/
 ## Screenshots
 
 ### Dashboard Overview
+<img width="542" height="771" alt="dashboard_overview" src="https://github.com/user-attachments/assets/ba4d81fe-b04c-4288-abf4-fc8a1a55af36" />
+
+
 ![Dashboard Overview](screenshots/dashboard_overview.png)
 
 ### Churn Distribution
+<img width="1769" height="1169" alt="churn_distribution" src="https://github.com/user-attachments/assets/6aeffe37-ba93-4cc5-9e4d-732287a78231" />
+
 ![Churn Distribution](screenshots/churn_distribution.png)
 
 ### Contract Types
