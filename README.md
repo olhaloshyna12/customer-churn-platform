@@ -46,25 +46,20 @@ customer-churn-platform/
 ### Dashboard Overview
 <img width="542" height="771" alt="dashboard_overview" src="https://github.com/user-attachments/assets/ba4d81fe-b04c-4288-abf4-fc8a1a55af36" />
 
-
-![Dashboard Overview](screenshots/dashboard_overview.png)
-
 ### Churn Distribution
 <img width="1769" height="1169" alt="churn_distribution" src="https://github.com/user-attachments/assets/6aeffe37-ba93-4cc5-9e4d-732287a78231" />
 
-![Churn Distribution](screenshots/churn_distribution.png)
-
 ### Contract Types
-![Contract Types](screenshots/contract_types.png)
+<img width="2069" height="1169" alt="contract_types" src="https://github.com/user-attachments/assets/7a03f798-b727-4642-a83c-7c8a9c5c9ba0" />
 
 ### Feature Importance
-![Feature Importance](screenshots/feature_importance.png)
+<img width="2371" height="1469" alt="feature_importance" src="https://github.com/user-attachments/assets/1e7c4915-3a8a-40e2-9e2b-315380ec8e97" />
 
 ### High-Risk Customer Prediction
-![High-Risk Customer Prediction](screenshots/high_risk_prediction.png)
+<img width="425" height="687" alt="high_risk_prediction" src="https://github.com/user-attachments/assets/eda53e54-d007-4a07-953e-84773fbadef7" />
 
 ### Low-Risk Customer Prediction
-![Low-Risk Customer Prediction](screenshots/low_risk_prediction.png)
+<img width="428" height="685" alt="low_risk_prediction" src="https://github.com/user-attachments/assets/de5db53e-7839-47a2-a05d-f99af02f80ce" />
 
 ## Results
 
