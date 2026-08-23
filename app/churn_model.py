@@ -41,6 +41,8 @@ accuracy = accuracy_score(y_test, predictions)
 print("Model Accuracy:", round(accuracy * 100, 2), "%")
 
 # Save model
+import os
+os.makedirs("models", exist_ok=True)
 joblib.dump(model, "models/churn_model.pkl")
 
 print("Model saved successfully.")
