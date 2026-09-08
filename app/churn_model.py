@@ -1,85 +1,100 @@
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import LabelEncoder
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score
+"""Train the churn prediction model and persist it plus its evaluation
+artifacts (metrics + feature importances) so the dashboard can display
+them instantly without retraining on every page load.
+"""
+
+import json
+
 import joblib
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import (
+    accuracy_score,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
+from sklearn.model_selection import train_test_split
 
-# Load data
-df = pd.read_csv("data/customer_churn.csv")
-
-# Convert contract type to numbers
-encoder = LabelEncoder()
-df["contract_type"] = encoder.fit_transform(df["contract_type"])
-
-# Features and target
-X = df.drop(["customer_id", "churn"], axis=1)
-y = df["churn"]
-
-# Split data
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42
+from config import (
+    CONTRACT_MAPPING,
+    DATA_PATH,
+    FEATURE_COLUMNS,
+    FEATURE_IMPORTANCE_PATH,
+    METRICS_PATH,
+    MODEL_PATH,
+    TARGET_COLUMN,
 )
 
-# Train model
-model = RandomForestClassifier(
-    n_estimators=100,
-    random_state=42
-)
 
-model.fit(X_train, y_train)
+def load_training_data() -> pd.DataFrame:
+    df = pd.read_csv(DATA_PATH)
+    df["contract_type"] = df["contract_type"].map(CONTRACT_MAPPING)
+    return df
 
-# Predict
-predictions = model.predict(X_test)
 
-# Accuracy
-accuracy = accuracy_score(y_test, predictions)
+def main() -> None:
+    df = load_training_data()
 
-print("Model Accuracy:", round(accuracy * 100, 2), "%")
+    X = df[FEATURE_COLUMNS]
+    y = df[TARGET_COLUMN]
 
-# Save model
-import os
-os.makedirs("models", exist_ok=True)
-joblib.dump(model, "models/churn_model.pkl")
+    X_train, X_test, y_train, y_test = train_test_split(
+        X,
+        y,
+        test_size=0.2,
+        random_state=42,
+        stratify=y,
+    )
 
-print("Model saved successfully.")
-import matplotlib.pyplot as plt
+    model = RandomForestClassifier(
+        n_estimators=300,
+        max_depth=8,
+        min_samples_leaf=5,
+        random_state=42,
+        n_jobs=-1,
+    )
+    model.fit(X_train, y_train)
 
-# Feature importance
-feature_importance = pd.DataFrame({
-    "Feature": X.columns,
-    "Importance": model.feature_importances_
-})
+    predictions = model.predict(X_test)
+    probabilities = model.predict_proba(X_test)[:, 1]
 
-feature_importance = feature_importance.sort_values(
-    by="Importance",
-    ascending=False
-)
+    metrics = {
+        "accuracy": round(accuracy_score(y_test, predictions), 4),
+        "precision": round(precision_score(y_test, predictions), 4),
+        "recall": round(recall_score(y_test, predictions), 4),
+        "f1_score": round(f1_score(y_test, predictions), 4),
+        "roc_auc": round(roc_auc_score(y_test, probabilities), 4),
+        "n_train": len(X_train),
+        "n_test": len(X_test),
+    }
 
-print("\nFEATURE IMPORTANCE")
-print(feature_importance)
+    MODEL_PATH.parent.mkdir(exist_ok=True)
+    joblib.dump(model, MODEL_PATH)
 
-# Plot
-plt.figure(figsize=(8, 5))
+    with open(METRICS_PATH, "w") as f:
+        json.dump(metrics, f, indent=2)
 
-plt.bar(
-    feature_importance["Feature"],
-    feature_importance["Importance"]
-)
+    feature_importance = (
+        pd.DataFrame(
+            {
+                "feature": FEATURE_COLUMNS,
+                "importance": model.feature_importances_,
+            }
+        )
+        .sort_values("importance", ascending=False)
+        .reset_index(drop=True)
+    )
+    feature_importance.to_csv(FEATURE_IMPORTANCE_PATH, index=False)
 
-plt.title("Customer Churn Drivers")
-plt.xlabel("Features")
-plt.ylabel("Importance")
+    print("Model trained and saved to", MODEL_PATH)
+    print("\nMETRICS")
+    for key, value in metrics.items():
+        print(f"  {key}: {value}")
+    print("\nFEATURE IMPORTANCE")
+    print(feature_importance.to_string(index=False))
 
-plt.tight_layout()
 
-plt.savefig(
-    "screenshots/feature_importance.png"
-)
-
-plt.close()
-
-print("\nFeature importance chart saved.")
+if __name__ == "__main__":
+    main()
